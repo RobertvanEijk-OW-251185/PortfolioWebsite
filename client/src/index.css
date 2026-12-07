@@ -1,3 +1,7 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+/* @import "tailwindcss"; */
+
 :root {
 	/* --text: #6b6375;
 	--text-h: #08060d;
@@ -12,7 +16,8 @@
 		rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px; */
 
 	--sans: system-ui, "Segoe UI", Roboto, sans-serif;
-	--heading: system-ui, "Segoe UI", Roboto, sans-serif;
+	/* --heading: system-ui, "Segoe UI", Roboto, sans-serif; */
+	--heading: font-family: "Manrope", sans-serif;
 	--mono: ui-monospace, Consolas, monospace;
 
 	font: 18px/145% var(--sans);
@@ -43,6 +48,8 @@
 }
 
 body {
+	font-family: "Manrope", sans-serif;
+
 	margin: 0;
 }
 
@@ -55,7 +62,9 @@ body {
 	width: 100vw;
 	height: 100vh;
 
-	border: 1px solid blue;
+	/* border: 1px solid blue; */
+
+	/* overflow-y: scroll; */
 }
 
 h1,
@@ -86,3 +95,164 @@ h2 {
 p {
 	margin: 0;
 }
+
+/* Add to App.css */
+.home {
+	width: 100%;
+	height: 100%;
+	overflow-y: auto;
+	scrollbar-width: none;
+}
+
+.home::-webkit-scrollbar {
+	display: none;
+}
+
+/* Section Styling - Start */
+/* Hero Section - Start */
+
+.heroSection {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+
+	width: 100%;
+	height: 100%;
+}
+
+.hero-ascii {
+	position: absolute;
+	z-index: 0;
+	top: 0;
+	bottom: 0;
+	left: 50%;
+	width: 100vw;
+	transform: translateX(-50%);
+	opacity: 0.56;
+	pointer-events: none;
+	mask-image: linear-gradient(
+		to bottom,
+		transparent 0%,
+		#000 12%,
+		#000 88%,
+		transparent 100%
+	);
+	-webkit-mask-image: linear-gradient(
+		to bottom,
+		transparent 0%,
+		#000 12%,
+		#000 88%,
+		transparent 100%
+	);
+}
+
+.heroText {
+	display: flex;
+	width: 36.75rem;
+	height: 31.73338rem;
+	flex-direction: column;
+	align-items: flex-start;
+
+	gap: 2rem;
+}
+
+.rotatingTextSection {
+	display: flex;
+	flex-direction: column;
+
+	gap: -2rem;
+}
+
+.rotatingText {
+	color: color(srgb 0.7961 0.651 0.9686) !important;
+}
+
+.extraInfoTxt {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: flex-start;
+
+	gap: 1rem;
+}
+
+.greenCircleSml {
+	align-self: center;
+
+	width: 0.5rem;
+	height: 0.5rem;
+
+	border-radius: 0.21875rem;
+	background: color(srgb 0.651 0.8902 0.6314);
+	box-shadow: 0 0 0 5px color(srgb 0.651 0.8902 0.6314 / 0.09);
+}
+
+.heroH1 {
+	color: color(srgb 0.902 0.9137 1);
+	font-family: Manrope;
+	font-size: 4.64rem;
+	font-style: normal;
+	font-weight: 700;
+	line-height: 4.872rem; /* 105% */
+	letter-spacing: -0.28125rem;
+}
+
+.heroActionBtns {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: flex-start;
+
+	gap: 2rem;
+}
+
+.actionBtn1 {
+	display: flex;
+	padding: 0.875rem 1.25rem;
+	justify-content: center;
+	align-items: center;
+	gap: 0.625rem;
+
+	border-style: none;
+
+	border-radius: 0.5625rem;
+	background: color(srgb 0.7961 0.651 0.9686);
+	box-shadow: 0 8px 30px 0 color(srgb 0.7961 0.651 0.9686 / 0.16);
+
+	cursor: pointer;
+}
+
+.gitHubLink {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+
+	padding: 0.875rem 1.25rem;
+	gap: 1rem;
+
+	border-style: none;
+	background: none;
+
+	cursor: pointer;
+}
+
+a {
+	text-decoration: none;
+	color: var(--text);
+}
+
+.gitHubLink:hover {
+	color: color(srgb 0.7961 0.651 0.9686);
+}
+
+.heroCodeBlockImage {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+
+	align-self: stretch;
+}
+
+/* Section Styling - End */

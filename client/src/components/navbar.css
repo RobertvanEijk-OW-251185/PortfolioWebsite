@@ -1,11 +1,29 @@
 .navbar {
 	display: flex;
-	flex-direction: column;
 	justify-content: space-between;
 	align-items: center;
-	align-self: stretch;
 
-	width: 100%;
+	width: calc(100vw - (10.75rem * 2));
+	max-width: calc(100vw - (10.75rem * 2));
 
-	border: 1px solid red;
+	padding: 1rem 10.75rem;
+
+	position: absolute;
+
+	border-bottom: 1px solid color(srgb 0.2706 0.2784 0.3529 / 0.42);
+	background: color(srgb 0.0667 0.0667 0.1059 / 0.76);
+	box-shadow: 0 12px 35px 0 color(srgb 0.0667 0.0667 0.1059 / 0.2);
+	backdrop-filter: blur(18px);
+}
+
+.logo {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+
+	background: none;
+	border-style: none;
+
+	cursor: pointer;
 }

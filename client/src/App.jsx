@@ -1,14 +1,128 @@
+// Page Styling
+import "./index.css";
+
 // component imports
 import Navbar from "./components/navbar";
+import GradientASCII from "./component/GradientASCII";
+import RotatingText from "./component/RotatingText";
+import TechText from "./component/TechText";
+
+// image imports
+import heroImage from "./assets/heroImg.png";
+import gitHubIcon from "./assets/gitHubIcon.svg";
+
+// icon imports
+import { FaGithub } from "react-icons/fa";
+
+// import react stuff
+import { useState, useEffect } from "react";
 
 function App() {
 	return (
 		<div className="home">
 			<Navbar></Navbar>
-			<section className="heroSection"></section>
+			<section className="heroSection">
+				<div className="hero-ascii" aria-hidden="true">
+					<GradientASCII
+						colors={["#cba6f7", "#89b4fa", "#94e2d5"]}
+						shape="rise"
+						characters="·:+*#"
+						cellSize={18}
+						density={0.7}
+						glyphOpacity={0.34}
+						glow={0.18}
+						depthOfField={0.45}
+						flicker={0.08}
+						softness={0.72}
+						scale={1.12}
+						flow={0.18}
+						speed={0.24}
+						gradientOpacity={0.42}
+						grain={0.04}
+						variation={0.3}
+						mouseInteraction
+						scrambleRadius={0.16}
+						clickEffect="wave"
+						intro
+					/>
+				</div>
+				<div className="heroText">
+					<div className="extraInfoTxt">
+						<div className="greenCircleSml"></div>
+						<p>AVAILABLE FOR SELECT PROJECTS</p>
+					</div>
+					<div className="rotatingTextSection">
+						<span className="heroH1">I build digital </span>
+						<span className="heroH1">things that feel </span>
+						{/* <span className="heroH1 rotatingText">beautiful.</span> */}
+
+						<RotatingText
+							className="heroH1 rotatingText"
+							texts={["thoughtful.", "functional.", "effective.", "beautiful."]}
+							effect="slide"
+							direction="up"
+							highlight={true}
+							highlightColor="#a955f700"
+							staggerFrom="last"
+							staggerDuration={0.025}
+							splitLevelClassName="overflow-hidden pb-0.5 sm:pb-1 md:pb-1"
+							rotationInterval={3200}
+						/>
+					</div>
+					<p>
+						I’m Alex, a product-minded developer and UX designer turning complex
+						problems into useful, human experiences.
+					</p>
+					<div style={{ width: "100%", height: "2rem" }}>
+						<TechText
+							text="CODE / DESIGN"
+							fontFamily="DM Mono"
+							fontWeight={500}
+							fontSize={38}
+							letterSpacing={1}
+							color="#6c7086"
+							accentColor="#cba6f7"
+							align="left"
+							reach={120}
+							softness={0.65}
+							dashLength={6}
+							dashGap={5}
+							reveal="area"
+							specks={0.18}
+							labels={false}
+							draggable
+							bounce={0.42}
+							sweep
+							speed={0.8}
+							clickKick
+							intro="assemble"
+							introDuration={1.25}
+							guides={false}
+						/>
+					</div>
+					<div className="heroActionBtns">
+						<button className="actionBtn1">
+							<p>Explore My Work →</p>
+						</button>
+						<a
+							className="gitHubLink"
+							href="https://github.com/RobertvanEijk-OW-251185"
+							target="_blank"
+							rel="noopener noreferrer">
+							<FaGithub />
+							<p>My Github</p>
+						</a>
+					</div>
+				</div>
+				<div className="heroCodeBlockImage">
+					<img src={heroImage} alt="Hero" />
+				</div>
+			</section>
 			<section className="aboutMe"></section>
-			<section className="devPRojects"></section>
-			<section className="uxProjects"></section>
+			<section className="projects">
+				<div className="devProjects"></div>
+				<div className="uxProjects"></div>
+			</section>
 			<section className="cta"></section>
 			<section className="footer"></section>
 		</div>
