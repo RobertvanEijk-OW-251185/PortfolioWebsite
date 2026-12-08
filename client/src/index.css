@@ -112,6 +112,7 @@ p {
 /* Hero Section - Start */
 
 .heroSection {
+	position: relative;
 	display: flex;
 	flex-direction: row;
 	justify-content: center;
@@ -221,6 +222,14 @@ p {
 	box-shadow: 0 8px 30px 0 color(srgb 0.7961 0.651 0.9686 / 0.16);
 
 	cursor: pointer;
+
+	transition: transform 0.25s ease-out;
+}
+
+.actionBtn1:hover {
+	background: #f5c2e7;
+
+	transform: translateY(-2px);
 }
 
 .gitHubLink {
@@ -254,5 +263,40 @@ a {
 
 	align-self: stretch;
 }
+
+/* Hero Section - End */
+
+/* About Me Section - Start */
+
+.aboutMe {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+
+	margin-top: 4rem;
+	margin-bottom: 4rem;
+}
+
+.aboutMeContainer {
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-start;
+	align-items: flex-start;
+
+	gap: 10rem;
+}
+
+.aboutMeRight {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: flex-start;
+
+	gap: 4rem;
+
+	max-width: 60rem;
+}
+
+/* About Me Section - End */
 
 /* Section Styling - End */

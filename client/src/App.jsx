@@ -118,7 +118,38 @@ function App() {
 					<img src={heroImage} alt="Hero" />
 				</div>
 			</section>
-			<section className="aboutMe"></section>
+			<section className="aboutMe">
+				<div className="aboutMeContainer">
+					<div className="aboutMeLeft">
+						<p>A LITTLE ABOUT ME</p>
+					</div>
+					<div className="aboutMeRight">
+						<h1>Equal parts systems thinker and detail obsessive.</h1>
+						<p>
+							I sit where engineering and design overlap. That means I can take
+							man idea from a messy whiteboard to a polished, production-ready
+							experience — while keeping the humans using it at the center.
+						</p>
+						<div className="aboutMeInfoBlocks">
+							<div className="aboutMeInfoBlock">
+								<h3>01</h3>
+								<h2>Start with Why?</h2>
+								<p>Good questions prevent expensive answers.</p>
+							</div>
+							<div className="aboutMeInfoBlock">
+								<h3>02</h3>
+								<h2>Make it clear</h2>
+								<p>Clarity is the foundation of great experiences</p>
+							</div>
+							<div className="aboutMeInfoBlock">
+								<h3>03</h3>
+								<h2>Sweat the details</h2>
+								<p>Small moments are where the trust gets built</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
 			<section className="projects">
 				<div className="devProjects"></div>
 				<div className="uxProjects"></div>
