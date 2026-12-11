@@ -6,13 +6,14 @@ import Navbar from "./components/navbar";
 import GradientASCII from "./component/GradientASCII";
 import RotatingText from "./component/RotatingText";
 import TechText from "./component/TechText";
+import PixelCard from "./component/PixelCard";
 
 // image imports
 import heroImage from "./assets/heroImg.png";
 import gitHubIcon from "./assets/gitHubIcon.svg";
 
 // icon imports
-import { FaGithub } from "react-icons/fa";
+import { FaGithub, FaFigma } from "react-icons/fa";
 
 // import react stuff
 import { useState, useEffect } from "react";
@@ -151,8 +152,62 @@ function App() {
 				</div>
 			</section>
 			<section className="projects">
-				<div className="devProjects"></div>
-				<div className="uxProjects"></div>
+				<div className="devProjects">
+					<p>SELECTED WORK</p>
+					<div className="projectsTitles">
+						<h1>Projects with a point of view</h1>
+						<p>
+							A mix of shipped code, product thinking, and interfaces built to
+							make a difference.
+						</p>
+					</div>
+					<div className="projectsSubTitles">
+						<div className="projectHeal">
+							<div className="projectsIconDV">
+								<FaGithub className="githubIcon" />
+							</div>
+							<div className="projectTitles">
+								<h2>Code & Open Source</h2>
+								<p>Things I’ve built, shipped, and occasionally broken.</p>
+							</div>
+						</div>
+						<div className="hyperLink">
+							<a href="https://github.com/RobertvanEijk-OW-251185">
+								<p>View on GitHub →</p>
+							</a>
+						</div>
+					</div>
+					<div className="projectsSelf">
+						<PixelCard />
+						<PixelCard />
+						<PixelCard />
+						<PixelCard />
+					</div>
+				</div>
+				<div className="uxProjects">
+					<div className="projectsSubTitles">
+						<div className="projectHeal">
+							<div className="projectsIconFigma">
+								<FaFigma className="figmaIcon" />
+							</div>
+							<div className="projectTitles">
+								<h2>UX Design</h2>
+								<p>Research-led case studies, from ambiguity to impact.</p>
+							</div>
+						</div>
+						<div className="hyperLink">
+							<a href="">
+								<p>View on Behance →</p>
+							</a>
+						</div>
+					</div>
+					<div className="projectsSelf">
+						<PixelCard />
+						<PixelCard />
+						<PixelCard />
+						<PixelCard />
+					</div>
+				</div>
 			</section>
 			<section className="cta"></section>
 			<section className="footer"></section>

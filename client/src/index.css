@@ -61,10 +61,6 @@ body {
 
 	width: 100vw;
 	height: 100vh;
-
-	/* border: 1px solid blue; */
-
-	/* overflow-y: scroll; */
 }
 
 h1,
@@ -72,20 +68,21 @@ h2 {
 	font-family: var(--heading);
 	font-weight: 500;
 	color: var(--text-h);
+	line-height: 100%;
 }
 
 h1 {
 	font-size: 56px;
 	letter-spacing: -1.68px;
-	margin: 32px 0;
+	margin: 8px 0;
 	@media (max-width: 1024px) {
 		font-size: 36px;
-		margin: 20px 0;
+		margin: 4px 0;
 	}
 }
 h2 {
 	font-size: 24px;
-	line-height: 118%;
+	line-height: 100%;
 	letter-spacing: -0.24px;
 	margin: 0 0 8px;
 	@media (max-width: 1024px) {
@@ -238,7 +235,8 @@ p {
 	justify-content: center;
 	align-items: center;
 
-	padding: 0.875rem 1.25rem;
+	padding: 0.6rem 1rem;
+
 	gap: 1rem;
 
 	border-style: none;
@@ -286,6 +284,10 @@ a {
 	gap: 10rem;
 }
 
+.aboutMeLeft p {
+	color: #f5c2e7;
+}
+
 .aboutMeRight {
 	display: flex;
 	flex-direction: column;
@@ -297,6 +299,140 @@ a {
 	max-width: 60rem;
 }
 
+.aboutMeInfoBlocks {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: flex-start;
+}
+
+.aboutMeInfoBlocks h2 {
+	color: #f5c2e7;
+}
+
+.aboutMeInfoBlocks h3 {
+	color: color(srgb 0.7961 0.651 0.9686);
+}
+
 /* About Me Section - End */
+
+/* Projects Section - Start */
+
+.projects {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+
+	gap: 4rem;
+
+	margin-top: 4rem;
+	margin-bottom: 4rem;
+}
+
+.devProjects,
+.uxProjects {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: center;
+
+	gap: 2rem;
+}
+
+.devProjects p,
+.uxProjects p {
+	display: flex;
+	align-self: stretch;
+}
+
+.projectsSelf {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+
+	gap: 4rem;
+}
+
+.projectsTitles {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	align-self: stretch;
+
+	gap: 20rem;
+}
+
+.projectsTitles h1,
+p {
+	max-width: 29rem;
+}
+
+.projectsSubTitles {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	align-self: stretch;
+}
+
+.projectHeal {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+
+	gap: 2rem;
+}
+
+.projectsIconDV {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+
+	padding: 1rem;
+
+	border-radius: 0.625rem;
+	border: 1px solid color(srgb 0.5373 0.7059 0.9804 / 0.22);
+	background: color(srgb 0.5373 0.7059 0.9804 / 0.08);
+}
+
+.projectsIconFigma {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+
+	padding: 1rem;
+
+	border-radius: 0.625rem;
+	border: 1px solid color(srgb 0.9608 0.7608 0.9059 / 0.2);
+	background: color(srgb 0.9608 0.7608 0.9059 / 0.07);
+}
+
+.githubIcon {
+	width: 1.5rem;
+	height: 1.5rem;
+	flex-shrink: 0;
+
+	color: #89b4fa;
+}
+
+.figmaIcon {
+	width: 1.5rem;
+	height: 1.5rem;
+	flex-shrink: 0;
+
+	color: #f5c2e7;
+}
+
+.hyperLink a p:hover {
+	color: color(srgb 0.7961 0.651 0.9686);
+}
+
+/* Projects Section - End */
 
 /* Section Styling - End */
