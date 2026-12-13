@@ -7,18 +7,87 @@ import GradientASCII from "./component/GradientASCII";
 import RotatingText from "./component/RotatingText";
 import TechText from "./component/TechText";
 import PixelCard from "./component/PixelCard";
+import PatternWaves from "./component/PatternWaves";
 
 // image imports
 import heroImage from "./assets/heroImg.png";
 import gitHubIcon from "./assets/gitHubIcon.svg";
 
 // icon imports
-import { FaGithub, FaFigma } from "react-icons/fa";
+import {
+	FaGithub,
+	FaFigma,
+	FaBehance,
+	FaEnvelope,
+	FaLinkedin,
+} from "react-icons/fa";
 
 // import react stuff
 import { useState, useEffect } from "react";
 
+// variables for github
+const USERNAME = "RobertvanEijk-OW-251185";
+const TARGET_REPOS = [
+	"MyPokemonWebApp",
+	"Retro-Rat",
+	"hollowEmber",
+	"DV200_Theme_4_SpottyBird",
+];
+
 function App() {
+	// Fetch Github repo's
+	const [repos, setRepos] = useState([]);
+	const [loading, setLoading] = useState(true);
+	const [error, setError] = useState(null);
+
+	useEffect(() => {
+		const controller = new AbortController();
+
+		async function fetchSpecifiedRepos() {
+			try {
+				setLoading(true);
+				setError(null);
+
+				const results = await Promise.all(
+					TARGET_REPOS.map(async (repoName) => {
+						const response = await fetch(
+							`https://api.github.com/repos/${USERNAME}/${repoName}`,
+							{ signal: controller.signal },
+						);
+
+						if (!response.ok) {
+							const body = await response.json().catch(() => null);
+
+							throw new Error(
+								`${repoName}: ${response.status} ${response.statusText}` +
+									(body?.message ? ` — ${body.message}` : ""),
+							);
+						}
+
+						return response.json();
+					}),
+				);
+
+				setRepos(results);
+			} catch (err) {
+				if (err.name !== "AbortError") {
+					setError(err.message);
+				}
+			} finally {
+				setLoading(false);
+			}
+		}
+		fetchSpecifiedRepos();
+
+		return () => controller.abort();
+	}, []);
+
+	const truncateText = (text, limit = 200) => {
+		if (text.length <= limit) return text;
+
+		return `${text.slice(0, limit).trimEnd()}...`;
+	};
+
 	return (
 		<div className="home">
 			<Navbar></Navbar>
@@ -119,7 +188,7 @@ function App() {
 					<img src={heroImage} alt="Hero" />
 				</div>
 			</section>
-			<section className="aboutMe">
+			<section className="aboutMe" id="overview">
 				<div className="aboutMeContainer">
 					<div className="aboutMeLeft">
 						<p>A LITTLE ABOUT ME</p>
@@ -151,7 +220,7 @@ function App() {
 					</div>
 				</div>
 			</section>
-			<section className="projects">
+			<section className="projects" id="projects">
 				<div className="devProjects">
 					<p>SELECTED WORK</p>
 					<div className="projectsTitles">
@@ -178,10 +247,54 @@ function App() {
 						</div>
 					</div>
 					<div className="projectsSelf">
-						<PixelCard />
-						<PixelCard />
-						<PixelCard />
-						<PixelCard />
+						{loading && <p>Loading repositories...</p>}
+
+						{error && <p>Could not load GitHub projects: {error}</p>}
+
+						{repos.map((repo) => (
+							<PixelCard
+								className="devProjectCard"
+								key={repo.id}
+								colors={["#f8fafc", "#f1f5f9", "#cbd5e1"]}
+								glowColor="#cbd5e1"
+								shape="diamond"
+								origin="pointer"
+								gap={5}
+								pixelSize={2}
+								speed={35}
+								revealDuration={750}
+								spotlight={0.2}
+								glow={0.5}
+								opacity={0.25}
+								fade={0.75}
+								trigger="hover"
+								radius={20}
+								clickPulse
+								intro
+								theme="dark">
+								<article className="githubProject">
+									{/* <p className="githubProjectLabel">
+										{repo.language || "Project"}
+									</p> */}
+
+									<div className="projectInfo">
+										<h2>{repo.name}</h2>
+										<p className="githubProjectDescription">
+											{truncateText(
+												repo.description || "No description available.",
+												200,
+											)}
+										</p>
+									</div>
+
+									<div className="githubProjectMeta">
+										<a href={repo.html_url} target="_blank" rel="noreferrer">
+											Repository →
+										</a>
+									</div>
+								</article>
+							</PixelCard>
+						))}
 					</div>
 				</div>
 				<div className="uxProjects">
@@ -202,15 +315,139 @@ function App() {
 						</div>
 					</div>
 					<div className="projectsSelf">
-						<PixelCard />
-						<PixelCard />
-						<PixelCard />
-						<PixelCard />
+						<PixelCard
+							colors={["#f8fafc", "#f1f5f9", "#cbd5e1"]}
+							glowColor="#cbd5e1"
+							shape="diamond"
+							origin="pointer"
+							gap={5}
+							pixelSize={2}
+							speed={35}
+							revealDuration={750}
+							spotlight={0.2}
+							glow={0.5}
+							opacity={0.25}
+							fade={0.75}
+							trigger="hover"
+							radius={20}
+							clickPulse
+							intro
+							theme="dark"
+						/>
+						<PixelCard
+							colors={["#f8fafc", "#f1f5f9", "#cbd5e1"]}
+							glowColor="#cbd5e1"
+							shape="diamond"
+							origin="pointer"
+							gap={5}
+							pixelSize={2}
+							speed={35}
+							revealDuration={750}
+							spotlight={0.2}
+							glow={0.5}
+							opacity={0.25}
+							fade={0.75}
+							trigger="hover"
+							radius={20}
+							clickPulse
+							intro
+							theme="dark"
+						/>
+						<PixelCard
+							colors={["#f8fafc", "#f1f5f9", "#cbd5e1"]}
+							glowColor="#cbd5e1"
+							shape="diamond"
+							origin="pointer"
+							gap={5}
+							pixelSize={2}
+							speed={35}
+							revealDuration={750}
+							spotlight={0.2}
+							glow={0.5}
+							opacity={0.25}
+							fade={0.75}
+							trigger="hover"
+							radius={20}
+							clickPulse
+							intro
+							theme="dark"
+						/>
+						<PixelCard
+							colors={["#f8fafc", "#f1f5f9", "#cbd5e1"]}
+							glowColor="#cbd5e1"
+							shape="diamond"
+							origin="pointer"
+							gap={5}
+							pixelSize={2}
+							speed={35}
+							revealDuration={750}
+							spotlight={0.2}
+							glow={0.5}
+							opacity={0.25}
+							fade={0.75}
+							trigger="hover"
+							radius={20}
+							clickPulse
+							intro
+							theme="dark"
+						/>
 					</div>
 				</div>
 			</section>
-			<section className="cta"></section>
-			<section className="footer"></section>
+			<section className="cta" id="contact"></section>
+			<section className="footer">
+				<div className="footerContainer">
+					<div className="footerLeft">
+						<button className="logo">
+							<h2>RCVE</h2>
+						</button>
+					</div>
+					<div className="footerMiddle">
+						<p>Designed & built with intention. © 2025 Alex Morgan.</p>
+					</div>
+					<div className="footerRight">
+						<button className="footerLink FLGitHub">
+							<FaGithub className="flIcon" />
+						</button>
+						<button className="footerLink FLBehance">
+							<FaBehance className="flIcon" />
+						</button>
+						<button className="footerLink FLLinkedIn">
+							<FaLinkedin className="flIcon" />
+						</button>
+						<button className="footerLink FLEnvelope">
+							<FaEnvelope className="flIcon" />
+						</button>
+					</div>
+				</div>
+			</section>
+			<div className="bgPatternWaves" aria-hidden="true">
+				<PatternWaves
+					preset="silk"
+					color="#f5c2e7"
+					backgroundColor="#1c1727"
+					fade="edges"
+					interactive={true}
+					cursorSize={10}
+					cursorStrength={0.1}
+					pattern="glyph"
+					wave="silk"
+					spacing={5}
+					markSize={0.65}
+					depth={0.9}
+					light={0}
+					shine={0.5}
+					contrast={2.5}
+					speed={0.1}
+					scale={0.9}
+					direction={11}
+					opacity={1}
+					fadeSize={1}
+					characters=".:-=+*#%@"
+					intro
+					paused={false}
+				/>
+			</div>
 		</div>
 	);
 }

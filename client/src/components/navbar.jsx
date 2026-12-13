@@ -7,9 +7,9 @@ import GooeyNav from "../component/GooeyNav";
 
 function Navbar() {
 	const items = [
-		{ label: "Overview", href: "#" },
-		{ label: "Projects", href: "#" },
-		{ label: "Contact", href: "#" },
+		{ label: "Overview", href: "#overview" },
+		{ label: "Projects", href: "#projects" },
+		{ label: "Contact", href: "#contact" },
 	];
 
 	return (

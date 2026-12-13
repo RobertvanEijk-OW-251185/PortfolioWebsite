@@ -15,7 +15,7 @@
 	box-shadow: 0 12px 35px 0 color(srgb 0.0667 0.0667 0.1059 / 0.2);
 	backdrop-filter: blur(18px);
 
-	z-index: 1;
+	z-index: 100;
 }
 
 .logo {
