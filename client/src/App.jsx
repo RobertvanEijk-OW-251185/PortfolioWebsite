@@ -140,8 +140,8 @@ function App() {
 						/>
 					</div>
 					<p>
-						I’m Alex, a product-minded developer and UX designer turning complex
-						problems into useful, human experiences.
+						I’m Robert, a product-minded developer and UX designer turning
+						complex problems into useful, human experiences.
 					</p>
 					<div style={{ width: "100%", height: "2rem" }}>
 						<TechText
@@ -403,7 +403,7 @@ function App() {
 						</button>
 					</div>
 					<div className="footerMiddle">
-						<p>Designed & built with intention. © 2025 Alex Morgan.</p>
+						<p>Designed & built with intention. © 2025 Robert van Eijk.</p>
 					</div>
 					<div className="footerRight">
 						<button className="footerLink FLGitHub">
