@@ -12,6 +12,7 @@ import PatternWaves from "./component/PatternWaves";
 // image imports
 import heroImage from "./assets/heroImg.png";
 import gitHubIcon from "./assets/gitHubIcon.svg";
+import navLogo from "./assets/navLogo1.svg";
 
 // icon imports
 import {
@@ -414,7 +415,7 @@ function App() {
 				<div className="footerContainer">
 					<div className="footerLeft">
 						<button className="logo">
-							<img src="../src/assets/navLogo1.svg" alt="" />
+							<img src={navLogo} alt="" />
 							<h2>RCVE</h2>
 						</button>
 					</div>

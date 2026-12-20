@@ -7,6 +7,8 @@ import GooeyNav from "../component/GooeyNav";
 
 import { useEffect, useState } from "react";
 
+import navLogo from "../assets/navLogo1.svg";
+
 const items = [
 	{ label: "Overview", href: "#overview" },
 	{ label: "Projects", href: "#projects" },
@@ -52,7 +54,7 @@ function Navbar() {
 	return (
 		<div className="navbar">
 			<button className="logo" onClick={scrollToTop}>
-				<img src="../src/assets/navLogo1.svg" alt="" />
+				<img src={navLogo} alt="" />
 				<h2>RCVE</h2>
 			</button>
 			<GooeyNav
