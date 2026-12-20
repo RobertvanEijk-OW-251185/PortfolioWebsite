@@ -64,27 +64,29 @@ body {
 }
 
 h1,
-h2 {
+h2,
+h3 {
 	font-family: var(--heading);
 	font-weight: 500;
 	color: var(--text-h);
 	line-height: 100%;
+	margin: 0;
 }
 
 h1 {
 	font-size: 56px;
 	letter-spacing: -1.68px;
-	margin: 8px 0;
+	/* margin: 8px 0; */
 	@media (max-width: 1024px) {
 		font-size: 36px;
-		margin: 4px 0;
+		/* margin: 4px 0; */
 	}
 }
 h2 {
 	font-size: 24px;
 	line-height: 100%;
 	letter-spacing: -0.24px;
-	margin: 0 0 8px;
+	/* margin: 0 0 8px; */
 	@media (max-width: 1024px) {
 		font-size: 20px;
 	}
@@ -305,6 +307,8 @@ a {
 
 	margin-top: 4rem;
 	margin-bottom: 4rem;
+	padding-top: 4rem;
+	padding-bottom: 4rem;
 }
 
 .aboutMeContainer {
@@ -360,6 +364,8 @@ a {
 
 	margin-top: 4rem;
 	margin-bottom: 4rem;
+	padding-top: 4rem;
+	padding-bottom: 4rem;
 }
 
 .devProjects,
@@ -500,6 +506,92 @@ p {
 
 /* Projects Section - End */
 
+/* Contact Me Section - Start */
+
+.contact {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+
+	gap: 4rem;
+
+	margin-top: 4rem;
+	margin-bottom: 4rem;
+	padding-top: 4rem;
+	padding-bottom: 4rem;
+}
+
+.contactContainer {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	width: 50%;
+	height: 30rem;
+	padding: 2rem 15rem;
+
+	gap: 4rem;
+
+	overflow: hidden;
+
+	border-radius: 1.125rem;
+	border: 1px solid color(srgb 0.2706 0.2784 0.3529);
+	background: url("./assets/ctaCircles.png") center / cover no-repeat
+		color(srgb 0.0941 0.0941 0.1451);
+}
+
+.contactContainer h3 {
+	color: color(srgb 0.7961 0.651 0.9686);
+}
+
+.ctaSectionText {
+	text-align: center;
+}
+
+.ctaBtn {
+	display: inline-flex;
+	/* height: 2.96875rem; */
+	padding: 0.75rem 1.25rem;
+	justify-content: center;
+	align-items: center;
+	gap: 0.625rem;
+
+	border-style: none;
+	border-radius: 0.5625rem;
+	background: color(srgb 0.7961 0.651 0.9686);
+	box-shadow: 0 8px 30px 0 color(srgb 0.7961 0.651 0.9686 / 0.16);
+
+	transition:
+		transform 180ms ease,
+		color 180ms ease;
+}
+
+.ctaBtnIcon {
+	display: flex;
+	width: 20px;
+	height: 20px;
+}
+
+.ctaBtn:hover {
+	background: color(srgb 0.7961 0.651 0.9686);
+	/* color: #333347; */
+
+	/* padding: 1rem 1.5rem; */
+
+	transform: scale(1.05);
+}
+
+.ctaBtn:active {
+	background: color(srgb 0.7961 0.651 0.9686);
+	/* color: #333347; */
+
+	/* padding: 0.7rem 1.2rem; */
+	transform: scale(0.95);
+}
+
+/* Contact Me Section - End */
+
 /* Footer Styling - Start */
 
 .footerContainer {
@@ -584,3 +676,15 @@ p {
 /* Footer Styling - End */
 
 /* Section Styling - End */
+
+.horizontalDivider {
+	display: flex;
+	justify-self: center;
+	align-self: stretch;
+	width: 80%;
+	height: 2px;
+
+	border-radius: 12px;
+	background-color: #333347;
+	box-shadow: 0px 0px 2px 0px #3f3f57;
+}

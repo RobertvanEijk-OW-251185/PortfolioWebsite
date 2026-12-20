@@ -91,7 +91,7 @@ function App() {
 	return (
 		<div className="home">
 			<Navbar></Navbar>
-			<section className="heroSection">
+			<section className="heroSection" id="hero">
 				<div className="hero-ascii" aria-hidden="true">
 					<GradientASCII
 						colors={["#cba6f7", "#89b4fa", "#94e2d5"]}
@@ -220,6 +220,7 @@ function App() {
 					</div>
 				</div>
 			</section>
+			<div className="horizontalDivider"></div>
 			<section className="projects" id="projects">
 				<div className="devProjects">
 					<p>SELECTED WORK</p>
@@ -394,11 +395,26 @@ function App() {
 					</div>
 				</div>
 			</section>
-			<section className="cta" id="contact"></section>
+			<div className="horizontalDivider"></div>
+			<section className="contact" id="contact">
+				<div className="contactContainer">
+					<h3>LET’S MAKE SOMETHING GOOD</h3>
+					<h1>Have a problem worth solving?</h1>
+					<p className="ctaSectionText">
+						I’m always happy to talk through an idea, a project, or an
+						interesting challenge.
+					</p>
+					<button className="ctaBtn">
+						<FaEnvelope className="ctaBtnIcon" />
+						<h2>email@gmail.com</h2>
+					</button>
+				</div>
+			</section>
 			<section className="footer">
 				<div className="footerContainer">
 					<div className="footerLeft">
 						<button className="logo">
+							<img src="../src/assets/navLogo1.svg" alt="" />
 							<h2>RCVE</h2>
 						</button>
 					</div>

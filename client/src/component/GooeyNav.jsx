@@ -245,10 +245,21 @@ const GooeyNav = ({
 	style,
 }) => {
 	const [innerIndex, setInnerIndex] = useState(initialActiveIndex);
-	const current = Math.min(
-		Math.max(0, activeIndex ?? innerIndex),
-		Math.max(0, items.length - 1),
-	);
+	//
+	// Initial ReactBits Code Below
+	//
+	// const current = Math.min(
+	// 	Math.max(0, activeIndex ?? innerIndex),
+	// 	Math.max(0, items.length - 1),
+	// );
+	//
+	// My code for the GooeyNav edits start
+	const requestedIndex = activeIndex ?? innerIndex;
+	const current =
+		requestedIndex < 0
+			? -1
+			: Math.min(requestedIndex, Math.max(0, items.length - 1));
+	// My code for Gooey Nav edits end
 	const stageRef = useRef(null);
 	const canvasRef = useRef(null);
 	const listRef = useRef(null);

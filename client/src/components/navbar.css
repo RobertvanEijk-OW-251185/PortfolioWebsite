@@ -6,7 +6,7 @@
 	width: calc(100vw - (10.75rem * 2));
 	max-width: calc(100vw - (10.75rem * 2));
 
-	padding: 1rem 10.75rem;
+	padding: 0.125rem 10.75rem;
 
 	position: absolute;
 
